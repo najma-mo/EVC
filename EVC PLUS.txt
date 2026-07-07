@@ -1,0 +1,72 @@
+import java.util.Scanner;
+
+public class EVCPLUS {
+    /*
+    *Magaca ardeyaga :najma mohamed khalif
+    * ID:C1240257
+
+     */
+
+
+        public static void main(String[] args) {
+
+            // Waxaan abuureynaa Scanner si aan uga akhrino xogta user-ka
+            Scanner input = new Scanner(System.in);
+
+            // Haraga koontada
+            double balance = 1000;
+
+            // Passcode-ka saxda ah
+            String correctPasscode = "1234";
+
+            // Weydii user-ka lambarka lacagta loo dirayo
+            System.out.print("Geli lambarka (9 lambar): ");
+            String number = input.nextLine();
+
+            // Hubi in lambarku yahay 9 lambar
+            if (number.length() != 9) {
+                System.out.println("Qalad! Lambarku waa inuu noqdaa 9 lambar.");
+                return;
+            }
+
+            // Weydii lacagta la dirayo
+            System.out.print("Geli lacagta: ");
+            double amount = input.nextDouble();
+            input.nextLine();
+
+            // Hubi in haragu ku filan yahay
+            if (amount > balance) {
+                System.out.println("Haragaaga kuguma filna.");
+                return;
+            }
+
+            // Weydii passcode-ka
+            System.out.print("Geli passcode-ka (4 lambar): ");
+            String passcode = input.nextLine();
+
+            // Hubi in passcode-ku yahay 4 lambar
+            if (passcode.length() != 4) {
+                System.out.println("Passcode-ku waa inuu noqdaa 4 lambar.");
+                return;
+            }
+
+            // Hubi in passcode-ku sax yahay
+            if (!passcode.equals(correctPasscode)) {
+                System.out.println("Passcode-ku waa qaldan yahay.");
+                return;
+            }
+
+            // Ka jar lacagta haraga
+            balance = balance - amount;
+
+            // Soo bandhig natiijada
+            System.out.println("Lacagta waa la diray.");
+            System.out.println("Waxaad dirtay $" + amount);
+            System.out.println("Lambarka: " + number);
+            System.out.println("Haraga cusub: $" + balance);
+
+            // Xir Scanner-ka
+            input.close();
+        }
+    }
+
